@@ -1798,7 +1798,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         }
         let arguments = ProcessInfo.processInfo.arguments
         
-        if arguments.contains("-demoAutoLogin") {
+        if arguments.contains("-demoAutoLogin"), let buildConfig = self.buildConfig {
             // CI automation: sign in through the demo authorization flow without touching the UI,
             // the same way the phone/code screens would: request a code, then confirm it.
             let _ = (self.authContext.get()
